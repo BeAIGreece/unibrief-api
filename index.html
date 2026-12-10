@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniBrief.eu — University RSS feeds API</title>
+<meta name="description" content="Static JSON API of RSS feeds from European universities. Hardcode countries.json; each file points to the next.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; line-height: 1.55; }
+  h1 { font-size: 1.8rem; margin-bottom: .2rem; }
+  .sub { opacity: .75; margin-top: 0; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: rgba(127,127,127,.14); padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid rgba(127,127,127,.35); padding: .45rem .6rem; text-align: left; font-size: .95rem; }
+  a { word-break: break-all; }
+  .ok { color: #1a9e4b; } .bad { color: #d33; } .empty { opacity: .55; }
+  .meta { font-size: .85rem; opacity: .7; }
+</style>
+</head>
+<body>
+<h1>UniBrief.eu</h1>
+<p class="sub">RSS feeds from European universities — a static JSON API hosted on GitHub Pages.
+No server, no build step: hardcode one URL, every file points to the next.</p>
+
+<h2>Start here (the only hardcoded URL)</h2>
+<p><a href="countries.json">https://api-rss-feeds.unibrief.eu/countries.json</a></p>
+<pre>countries.json  →  gr.json  →  gr/DUTH.json  →  rss_url (the university's own feed)</pre>
+<p>Resolve each <code>file</code> relative to the current URL. Full spec in the
+<a href="https://github.com/BeAIGreece/unibrief-api/blob/main/README.md">README</a>.</p>
+
+<h2>Countries</h2>
+<table>
+  <thead><tr><th>Country</th><th>Code</th><th>File</th></tr></thead>
+  <tbody id="countries"><tr><td colspan="3">Loading…</td></tr></tbody>
+</table>
+
+<h2>Universities</h2>
+<p class="meta">Feed status is checked live in your browser (university servers may vary). “—” means no feed verified yet.</p>
+<table>
+  <thead><tr><th>University</th><th>Short</th><th>Domain</th><th>Feeds</th></tr></thead>
+  <tbody id="unis"><tr><td colspan="4">Loading…</td></tr></tbody>
+</table>
+
+<p class="meta">Source list: <a href="https://aai.grnet.gr/participants">GRNET AAI participants</a> ·
+Contribute via the <a href="https://github.com/BeAIGreece/unibrief-api/issues/new?template=new-university.yml">GitHub issue form</a>.</p>
+
+<script>
+const el = id => document.getElementById(id);
+async function loadJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " → " + r.status); return r.json(); }
+async function checkFeed(url) {
+  try { const r = await fetch(url, { mode: "no-cors" }); return r.type === "opaque" || r.ok; }
+  catch { return false; }
+}
+(async () => {
+  try {
+    const countries = await loadJSON("countries.json");
+    el("countries").innerHTML = countries.map(c =>
+      `<tr><td>${c.name}</td><td>${c.code}</td><td><a href="${c.file}">${c.file}</a></td></tr>`).join("");
+    const first = countries[0];
+    const unis = await loadJSON(first.file);
+    el("unis").innerHTML = unis.map(u => `<tr>
+      <td>${u.name}</td><td>${u.short}</td><td>${u.domain}</td>
+      <td id="feeds-${u.short}">…</td></tr>`).join("");
+    for (const u of unis) {
+      const cell = el("feeds-" + u.short);
+      try {
+        const deps = await loadJSON(u.file);
+        if (!deps.length) { cell.innerHTML = '<span class="empty">—</span>'; continue; }
+        const parts = [];
+        for (const d of deps) {
+          const ok = await checkFeed(d.rss_url);
+          parts.push(`${ok ? '<span class="ok">●</span>' : '<span class="bad">●</span>'} <a href="${d.rss_url}">${d.name}</a> <span class="meta">(${d.type})</span>`);
+        }
+        cell.innerHTML = parts.join("<br>");
+      } catch { cell.innerHTML = '<span class="bad">file error</span>'; }
+    }
+  } catch (e) {
+    el("countries").innerHTML = '<tr><td colspan="3">Could not load countries.json — is the API published?</td></tr>';
+    el("unis").innerHTML = "";
+  }
+})();
+</script>
+</body>
+</html>
