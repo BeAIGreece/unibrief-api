@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "name": "Τμήμα Μηχανικών Σχεδίασης Προϊόντων και Συστημάτων",
+    "name_en": "UoWM Product and Systems Design Engineering - News",
+    "rss_url": "https://ide.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ανακοινώσεις — Τμήμα Πληροφορικής ΠΔΜ",
+    "name_en": "Computer Science",
+    "rss_url": "https://cs.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Εικαστικών και Εφαρμοσμένων Τεχνών",
+    "name_en": "Applied and Fine Arts",
+    "rss_url": "https://eetf.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Department of Mechanical Engineering",
+    "name_en": "Mechanical Engineering",
+    "rss_url": "https://mech.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Παιδαγωγικό Τμήμα Δημοτικής Εκπαίδευσης :: Πανεπιστήμιο Δυτικής Μακεδονίας",
+    "name_en": "Primary Education",
+    "rss_url": "https://eled.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Επικοινωνίας & Ψηφιακών Μέσων",
+    "name_en": "Communication and Digital Media",
+    "rss_url": "https://cdm.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Ψυχολογίας – Πανεπιστήμιο Δυτικής Μακεδονίας",
+    "name_en": "Psychology",
+    "rss_url": "https://psy.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Μαθηματικών | Καστοριά",
+    "name_en": "Mathematics",
+    "rss_url": "https://math.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Διοικητικής Επιστήμης και Τεχνολογίας - Πανεπιστήμιο Δυτικής Μακεδονίας",
+    "name_en": "Management Science and Technology",
+    "rss_url": "https://mst.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Λογιστικής και Χρηματοοικονομικής | Πανεπιστήμιο Δυτικής Μακεδονίας",
+    "name_en": "Accounting and Finance",
+    "rss_url": "https://accfin.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Οικονομικών Επιστημών | Καστοριά",
+    "name_en": "Economics",
+    "rss_url": "https://econ.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Στατιστικής",
+    "name_en": "Statistics and Insurance Science",
+    "rss_url": "https://stat.uowm.gr/feed/",
+    "type": "department"
+  }
+]

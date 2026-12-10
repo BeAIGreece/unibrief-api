@@ -22,5 +22,125 @@
     "name_en": "School of Medicine",
     "rss_url": "https://med.duth.gr/feed/",
     "type": "department"
+  },
+  {
+    "name": "Προκηρύξεις - Δημοκρίτειο Πανεπιστήμιο Θράκης",
+    "name_en": "DUoT Proclamations",
+    "rss_url": "https://duth.gr/category/prokirikseis/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Μηχανικών Παραγωγής και Διοίκησης",
+    "name_en": "Production Management and Engineering",
+    "rss_url": "https://pme.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Αρχιτεκτόνων Μηχανικών",
+    "name_en": "DUoT School of Architecture",
+    "rss_url": "https://arch.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Μηχανικών Περιβάλλοντος Δ.Π.Θ.",
+    "name_en": "DUoT Department of Environmental Engineering",
+    "rss_url": "https://env.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Ανθρωπιστικών Σπουδών",
+    "name_en": "DUoT School of Humanities",
+    "rss_url": "https://hs.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "ΤΜΗΜΑ ΛΟΓΙΣΤΙΚΗΣ ΚΑΙ ΧΡΗΜΑΤΟΟΙΚΟΝΟΜΙΚΗΣ",
+    "name_en": "DUoT Department of Accounting and Finance",
+    "rss_url": "https://af.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Εργοθεραπείας - Δ.Π.Θ.",
+    "name_en": "DUoT Department of Ergotherapy",
+    "rss_url": "https://ot.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "ΤΜΗΜΑ ΔΗΜΟΤΙΚΗΣ ΕΚΠΑΙΔΕΥΣΗΣ",
+    "name_en": "DUoT Pedagogical Department of Primary Education",
+    "rss_url": "https://eled.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Ψυχολογίας - Δ.Π.Θ.",
+    "name_en": "DUoT Psycology Department",
+    "rss_url": "https://psy.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Επιστημών της Εκπαίδευσης στην Προσχολική Ηλικία",
+    "name_en": "Education Sciences in Early Childhood",
+    "rss_url": "https://www.psed.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Γενικές Ανακοινώσεις - Τμήμα Αμπελουργίας και Οινολογίας",
+    "name_en": "DUoT Department of Viticulture and Oenology",
+    "rss_url": "https://vo.duth.gr/announcement-category/genikes-anakoinoseis/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Αγροτικής Ανάπτυξης",
+    "name_en": "DUoT Department of Agricultural Development",
+    "rss_url": "https://agro.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Δασολογίας και Διαχείρισης Περιβάλλοντος και Φυσικών Πόρων",
+    "name_en": "Forestry and Management of Environment and Natural Resources",
+    "rss_url": "https://fmenr.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Νοσηλευτικής",
+    "name_en": "DUoT Nursing Department",
+    "rss_url": "https://nurs.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Μοριακής Βιολογίας & Γενετικής",
+    "name_en": "DUoT Department of Molecular Biology and Genetics",
+    "rss_url": "https://mbg.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμημα Χημειας - Δ.Π.Θ.",
+    "name_en": "DUoT Chemistry Department",
+    "rss_url": "https://chem.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Κοινωνικής Πολιτικής Δ.Π.Θ.",
+    "name_en": "DUoT Department of Social Policy",
+    "rss_url": "https://sp.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ανακοινώσεις - Τμήμα Κοινωνικής Εργασίας Δ.Π.Θ.",
+    "name_en": "DUoT Department of Social Work",
+    "rss_url": "https://sw.archive.duth.gr/anakoinoseis/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Οικονομικών Επιστημών - Δ.Π.Θ.",
+    "name_en": "DUoT Department of Economical Sciences",
+    "rss_url": "https://econ.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τμήμα Πολιτικής Επιστήμης",
+    "name_en": "DUoT Department of Political Science",
+    "rss_url": "https://polsci.duth.gr/feed/",
+    "type": "department"
   }
 ]
