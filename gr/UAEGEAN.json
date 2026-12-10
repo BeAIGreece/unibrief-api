@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "Ανθρωπιστικών Επιστημών",
+    "name_en": "Humanities",
+    "rss_url": "https://sae.aegean.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Επιστημών της Προσχολικής Αγωγής και του Εκπαιδευτικού Σχεδιασμού",
+    "name_en": "Early Childhood Education and Educational Design",
+    "rss_url": "https://www.pse.aegean.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ναυτιλίας και Επιχειρηματικών Υπηρεσιών",
+    "name_en": "Shipping and Business Services",
+    "rss_url": "https://www.stt.aegean.gr/feed/",
+    "type": "department"
+  }
+]

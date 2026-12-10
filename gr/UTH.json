@@ -52,5 +52,47 @@
     "name_en": "Public and One Health",
     "rss_url": "https://pubhealth.uth.gr/news/feed/",
     "type": "department"
+  },
+  {
+    "name": "Οικονομικών Επιστημών",
+    "name_en": "Economics",
+    "rss_url": "https://econ.uth.gr/news/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Συστημάτων Ενέργειας",
+    "name_en": "Energy Systems",
+    "rss_url": "https://energy.uth.gr/news/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ψηφιακών Συστημάτων",
+    "name_en": "Digital Systems",
+    "rss_url": "https://ds.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Γεωπονικών Επιστημών",
+    "name_en": "Agricultural Sciences",
+    "rss_url": "https://agrtec.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Πληροφορικής και Τηλεπικοινωνιών",
+    "name_en": "Informatics and Telecommunications",
+    "rss_url": "https://dit.uth.gr/?feed=rss2",
+    "type": "department"
+  },
+  {
+    "name": "Μαθηματικών",
+    "name_en": "Mathematics",
+    "rss_url": "https://math.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ιατρικής",
+    "name_en": "Medicine",
+    "rss_url": "https://med.uth.gr/feed/",
+    "type": "department"
   }
 ]

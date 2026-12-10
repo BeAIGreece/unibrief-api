@@ -70,5 +70,17 @@
     "name_en": "Statistics and Insurance Science",
     "rss_url": "https://stat.uowm.gr/feed/",
     "type": "department"
+  },
+  {
+    "name": "Οργάνωσης και Διοίκησης Επιχειρήσεων",
+    "name_en": "Business Administration",
+    "rss_url": "https://ba.uowm.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Γεωπονίας",
+    "name_en": "Agriculture",
+    "rss_url": "https://agro.uowm.gr/el/feed/",
+    "type": "department"
   }
 ]
