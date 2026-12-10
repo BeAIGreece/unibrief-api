@@ -17,12 +17,36 @@
   {
     "name": "Athens University of Economics and Business",
     "domain": "aueb.gr",
-    "short": "AUEB"
+    "short": "AUEB",
+    "departments": [
+      {
+        "name": "ΑΤΕΒ (Athens University of Economics and Business)",
+        "short": "AUEB",
+        "rss_url": "https://www.aueb.gr/el/rss.xml"
+      }
+    ]
   },
   {
     "name": "Democritus University of Thrace",
     "domain": "duth.gr",
-    "short": "DUTH"
+    "short": "DUTH",
+    "departments": [
+      {
+        "name": "Δημοκρίτειο Πανεπιστήμιο Θράκης (main)",
+        "short": "DUTH",
+        "rss_url": "https://duth.gr/feed/"
+      },
+      {
+        "name": "Τμήμα Νομικής (Law)",
+        "short": "DUTH_LAW",
+        "rss_url": "https://law.duth.gr/feed/"
+      },
+      {
+        "name": "Τμήμα Πολιτικών Μηχανικών (Civil)",
+        "short": "DUTH_CIVIL",
+        "rss_url": "https://civil.duth.gr/feed/"
+      }
+    ]
   },
   {
     "name": "Harokopio University",

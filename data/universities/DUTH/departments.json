@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Δημοκρίτειο Πανεπιστήμιο Θράκης (main)",
+    "short": "DUTH",
+    "rss_url": "https://duth.gr/feed/"
+  },
+  {
+    "name": "Τμήμα Νομικής (Law)",
+    "short": "DUTH_LAW",
+    "rss_url": "https://law.duth.gr/feed/"
+  },
+  {
+    "name": "Τμήμα Πολιτικών Μηχανικών (Civil)",
+    "short": "DUTH_CIVIL",
+    "rss_url": "https://civil.duth.gr/feed/"
+  }
+]
