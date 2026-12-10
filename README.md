@@ -15,7 +15,7 @@ STEP 2  GET  https://api-rss-feeds.unibrief.eu/gr.json             ← file from
         [{ "name": "…, "short": "DUTH", "domain": "duth.gr", "file": "gr/DUTH.json" }, …]
 
 STEP 3  GET  https://api-rss-feeds.unibrief.eu/gr/DUTH.json        ← file from step 2
-        [{ "name": "Τμήμα Νομικής", "name_en": "Department of Law",
+        [{ "name": "Νομικής", "name_en": "Law",
            "rss_url": "https://law.duth.gr/feed/", "type": "department" }, …]
 
 STEP 4  fetch rss_url directly from the university (external feed, not proxied)
@@ -28,6 +28,11 @@ entry's `name`, follow its `file` until `rss_url` appears.
 Keep only **one RSS feed per department** (and one `main` feed per university):
 if a department exposes several feeds (general, category, tag), pick a single
 representative announcement feed for it.
+
+Use the **simplest department name** for `name` / `name_en` — just the
+department itself (e.g. `Νομικής` / `Law`), not announcement prefixes
+(`Ανακοινώσεις - …`), university suffixes (`… ΑΠΘ`), or category words
+(`Νέα`, `News`).
 
 ## Folder layout
 
@@ -44,7 +49,7 @@ representative announcement feed for it.
 |---|---|---|
 | 1 | `countries.json` | `name`, `code`, `file` |
 | 2 | `{cc}.json` (e.g. `gr.json`) | `name`, `short`, `domain`, `file` |
-| 3 | `{cc}/{SHORT}.json` | `name` (exact RSS channel `<title>`), `name_en`, `rss_url`, `type` (`main` \| `department`) |
+| 3 | `{cc}/{SHORT}.json` | `name` (simple department name), `name_en`, `rss_url`, `type` (`main` \| `department`) |
 
 ## Covered so far
 
