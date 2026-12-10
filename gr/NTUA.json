@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "name": "Πολιτικών Μηχανικών",
+    "name_en": "Civil Engineering",
+    "rss_url": "https://www.civil.ntua.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Αγρονόμων και Τοπογράφων Μηχανικών",
+    "name_en": "Rural and Surveying Engineering",
+    "rss_url": "https://www.survey.ntua.gr/el/anakoinoseis?format=feed&type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Αρχιτεκτόνων Μηχανικών",
+    "name_en": "Architecture",
+    "rss_url": "https://www.arch.ntua.gr/index.php/anakoinosi_grammatia/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Μεταλλειολόγων Μηχανικών",
+    "name_en": "Mining and Metallurgical Engineering",
+    "rss_url": "https://www.metal.ntua.gr/?feed=rss2",
+    "type": "department"
+  }
+]

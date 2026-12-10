@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "name": "Πάντειο Πανεπιστήμιο",
+    "name_en": "Panteion University",
+    "rss_url": "https://www.panteion.gr/feed/",
+    "type": "main"
+  },
+  {
+    "name": "Δημόσιας Διοίκησης",
+    "name_en": "Public Administration",
+    "rss_url": "https://pubadmin.panteion.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Οικονομικής και Περιφερειακής Ανάπτυξης",
+    "name_en": "Economic and Regional Development",
+    "rss_url": "https://topa.panteion.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Πολιτικής Επιστήμης και Ιστορίας",
+    "name_en": "Political Science and History",
+    "rss_url": "https://polhist.panteion.gr/index.php?option=com_content&view=category&id=79&Itemid=749&lang=el&format=feed&type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Κοινωνικής Πολιτικής",
+    "name_en": "Social Policy",
+    "rss_url": "https://socialpolicy.panteion.gr/secretariat/announcements/rss.xml",
+    "type": "department"
+  },
+  {
+    "name": "Κοινωνιολογίας",
+    "name_en": "Sociology",
+    "rss_url": "https://sociology.panteion.gr/index.php/el/nea-anakoinoseis/2016-06-25-13-04-44?format=feed&type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Ψυχολογίας",
+    "name_en": "Psychology",
+    "rss_url": "https://psychology.panteion.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Κοινωνικής Ανθρωπολογίας",
+    "name_en": "Social Anthropology",
+    "rss_url": "https://anthropology.panteion.gr/index.php/el/nea-anakoinoseis/nea-tou-tmimatos?format=feed&type=rss",
+    "type": "department"
+  }
+]

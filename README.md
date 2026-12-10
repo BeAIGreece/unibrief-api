@@ -54,14 +54,14 @@ department itself (e.g. `Νομικής` / `Law`), not announcement prefixes
 ## Covered so far
 
 - **Greece (GR)** — 24 public universities in `gr.json` (source list: GRNET AAI participants, https://aai.grnet.gr/participants)
-- **Feeds verified live:** DUTH main + Law + Civil + Medicine, AUEB main → in `gr/DUTH.json`, `gr/AUEB.json`
+- **Feeds verified live:** AUA, ASFA, AUEB, AUTH, DUTH, HUA, HMU, IHU, NTUA, PANTEION, UOWM → in their `gr/{SHORT}.json` files
 - Empty `[]` university files simply mean "no verified feed yet" — they are valid and the app must handle them.
 
 ## Adding a country / university / department
 
 Quickest: open an issue with the **"New University / Department Addition"**
-form (`.github/ISSUE_TEMPLATE/new-university.yml`) — full name (exact RSS
-channel title), English name, short code, RSS URL.
+form (`.github/ISSUE_TEMPLATE/new-university.yml`) — simplest department name,
+English name, short code, RSS URL.
 
 Or by PR: create the JSON following the table above, then link it from the
 level above (`file` field). Verify the feed loads before submitting.

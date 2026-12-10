@@ -10,29 +10,29 @@ body:
       value: |
         **UniBrief structure** (each file points to the next): `countries.json` → `{cc}.json` → `{cc}/{SHORT}.json` (departments with direct `rss_url`).
 
-        **Before submitting:** open your RSS URL and copy the exact `<channel><title>` (that becomes `name`); add the official English translation as `name_en`. A maintainer then adds it to `{cc}/{SHORT}.json`.
+        **Before submitting:** open your RSS URL, check it loads as RSS/Atom, and give the simplest department name (no "Ανακοινώσεις -", university suffixes, or "News"). A maintainer then adds it to `{cc}/{SHORT}.json` — one feed per department.
   - type: input
     id: full-name
     attributes:
-      label: University / Department full name (exact RSS channel title)
-      description: e.g. "Τμήμα Νομικής" — copy it verbatim from the feed's <channel><title>
-      placeholder: "Τμήμα Πολιτικών Μηχανικών"
+      label: University / Department name (simplest form)
+      description: e.g. "Νομικής" — just the department, trimmed from the feed's <channel><title>
+      placeholder: "Πολιτικών Μηχανικών"
     validations:
       required: true
   - type: input
     id: full-name-en
     attributes:
       label: English name (name_en)
-      description: Official English translation, e.g. "School of Civil Engineering"
-      placeholder: "Department of Law"
+      description: Official English translation, simplest form, e.g. "Civil Engineering"
+      placeholder: "Law"
     validations:
       required: true
   - type: input
     id: short-code
     attributes:
       label: Short code
-      description: e.g. DUTH_LAW
-      placeholder: "DUTH_LAW"
+      description: University short code from gr.json, e.g. DUTH
+      placeholder: "DUTH"
     validations:
       required: true
   - type: input

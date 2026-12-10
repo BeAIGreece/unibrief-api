@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "name": "Ελληνικό Μεσογειακό Πανεπιστήμιο",
+    "name_en": "Hellenic Mediterranean University",
+    "rss_url": "https://hmu.gr/feed/",
+    "type": "main"
+  },
+  {
+    "name": "Γεωπονίας",
+    "name_en": "Agriculture",
+    "rss_url": "https://agro.hmu.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Διοίκησης Επιχειρήσεων και Τουρισμού",
+    "name_en": "Business Administration and Tourism",
+    "rss_url": "https://bat.hmu.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Διοικητικής Επιστήμης και Τεχνολογίας",
+    "name_en": "Management Science and Technology",
+    "rss_url": "https://mst.hmu.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Λογιστικής και Χρηματοοικονομικής",
+    "name_en": "Accounting and Finance",
+    "rss_url": "https://accfin.hmu.gr/feed/",
+    "type": "department"
+  }
+]

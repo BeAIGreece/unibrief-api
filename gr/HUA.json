@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "Χαροκόπειο Πανεπιστήμιο",
+    "name_en": "Harokopio University",
+    "rss_url": "https://www.hua.gr/feed/",
+    "type": "main"
+  },
+  {
+    "name": "Επιστημών Υγείας και Αγωγής",
+    "name_en": "School of Health and Education",
+    "rss_url": "https://dnd.hua.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Γεωγραφίας",
+    "name_en": "Geography",
+    "rss_url": "https://geo.hua.gr/feed/",
+    "type": "department"
+  }
+]
