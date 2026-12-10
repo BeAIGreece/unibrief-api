@@ -24,12 +24,6 @@
     "type": "department"
   },
   {
-    "name": "Προκηρύξεις - Δημοκρίτειο Πανεπιστήμιο Θράκης",
-    "name_en": "DUoT Proclamations",
-    "rss_url": "https://duth.gr/category/prokirikseis/feed/",
-    "type": "department"
-  },
-  {
     "name": "Τμήμα Μηχανικών Παραγωγής και Διοίκησης",
     "name_en": "Production Management and Engineering",
     "rss_url": "https://pme.duth.gr/feed/",

@@ -25,6 +25,10 @@ Rules for coding: resolve each `file` relative to the current URL; there are no
 paths to build and no base-url config. A level is just a JSON array — show each
 entry's `name`, follow its `file` until `rss_url` appears.
 
+Keep only **one RSS feed per department** (and one `main` feed per university):
+if a department exposes several feeds (general, category, tag), pick a single
+representative announcement feed for it.
+
 ## Folder layout
 
 ```
