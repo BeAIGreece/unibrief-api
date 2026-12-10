@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "name": "Μηχανικών Χωροταξίας, Πολεοδομίας και Περιφερειακής Ανάπτυξης",
+    "name_en": "Spatial Planning, Urban Planning and Regional Development",
+    "rss_url": "https://www.prd.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Μηχανολόγων Μηχανικών",
+    "name_en": "Mechanical Engineering",
+    "rss_url": "https://mie.uth.gr/?feed=rss2",
+    "type": "department"
+  },
+  {
+    "name": "Γλωσσικών και Διαπολιτισμικών Σπουδών",
+    "name_en": "Language and Intercultural Studies",
+    "rss_url": "https://gdia.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Προσχολικής Εκπαίδευσης",
+    "name_en": "Early Childhood Education",
+    "rss_url": "https://ece.uth.gr/news/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ειδικής Αγωγής",
+    "name_en": "Special Education",
+    "rss_url": "https://sed.uth.gr/news/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Κτηνιατρικής",
+    "name_en": "Veterinary Medicine",
+    "rss_url": "https://www.vet.uth.gr/?feed=rss2",
+    "type": "department"
+  },
+  {
+    "name": "Επιστήμης Φυσικής Αγωγής και Αθλητισμού",
+    "name_en": "Physical Education and Sport Science",
+    "rss_url": "https://pe.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Λογιστικής και Χρηματοοικονομικής",
+    "name_en": "Accounting and Finance",
+    "rss_url": "https://accfin.uth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Δημόσιας και Ενιαίας Υγείας",
+    "name_en": "Public and One Health",
+    "rss_url": "https://pubhealth.uth.gr/news/feed/",
+    "type": "department"
+  }
+]

@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "name": "Πανεπιστήμιο Πατρών",
+    "name_en": "University of Patras",
+    "rss_url": "https://www.upatras.gr/feed/",
+    "type": "main"
+  },
+  {
+    "name": "Βιολογίας",
+    "name_en": "Biology",
+    "rss_url": "https://biology.upatras.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Γεωλογίας",
+    "name_en": "Geology",
+    "rss_url": "https://geology.upatras.gr/category/announcements/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Χημείας",
+    "name_en": "Chemistry",
+    "rss_url": "https://www.chem.upatras.gr/el/enimerosi/announcements-el/secretariat-el.feed?type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Διοίκησης Επιχειρήσεων",
+    "name_en": "Business Administration",
+    "rss_url": "https://www.bma.upatras.gr/el/anakoinoseis/proptyxiakou?format=feed&type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Διοίκησης Τουρισμού",
+    "name_en": "Tourism Administration",
+    "rss_url": "https://tourism.upatras.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Διοικητικής Επιστήμης και Τεχνολογίας",
+    "name_en": "Management Science and Technology",
+    "rss_url": "https://dept.upatras.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Οικονομικών Επιστημών",
+    "name_en": "Economics",
+    "rss_url": "https://www.econ.upatras.gr/feed/",
+    "type": "department"
+  }
+]

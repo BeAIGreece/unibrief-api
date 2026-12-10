@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "name": "Πανεπιστήμιο Κρήτης",
+    "name_en": "University of Crete",
+    "rss_url": "https://www.uoc.gr/feed/",
+    "type": "main"
+  },
+  {
+    "name": "Ιστορίας και Αρχαιολογίας",
+    "name_en": "History and Archaeology",
+    "rss_url": "https://www.history-archaeology.uoc.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Φιλοσοφίας",
+    "name_en": "Philosophy",
+    "rss_url": "https://fks.uoc.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Κοινωνιολογίας",
+    "name_en": "Sociology",
+    "rss_url": "https://sociology.soc.uoc.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ψυχολογίας",
+    "name_en": "Psychology",
+    "rss_url": "https://www.psychology.uoc.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Πολιτικής Επιστήμης",
+    "name_en": "Political Science",
+    "rss_url": "https://political.soc.uoc.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Μαθηματικών και Εφαρμοσμένων Μαθηματικών",
+    "name_en": "Mathematics and Applied Mathematics",
+    "rss_url": "https://math.uoc.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Χημείας",
+    "name_en": "Chemistry",
+    "rss_url": "https://www.chemistry.uoc.gr/wordpress/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Βιολογίας",
+    "name_en": "Biology",
+    "rss_url": "https://www.biology.uoc.gr/index.php/el/nea-anakoinoseis?format=feed&type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Ιατρικής",
+    "name_en": "Medicine",
+    "rss_url": "https://med.uoc.gr/feed/",
+    "type": "department"
+  }
+]

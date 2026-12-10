@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "name": "Οικονομικής Επιστήμης",
+    "name_en": "Economics",
+    "rss_url": "https://economics-unipi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Διοίκησης Επιχειρήσεων",
+    "name_en": "Business Administration",
+    "rss_url": "https://www.ode.unipi.gr/el/epikairotita/anakoinoseis?format=feed&type=rss",
+    "type": "department"
+  },
+  {
+    "name": "Διεθνών και Ευρωπαϊκών Σπουδών",
+    "name_en": "International and European Studies",
+    "rss_url": "https://des-unipi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Τουριστικών Σπουδών",
+    "name_en": "Tourism Studies",
+    "rss_url": "https://tourism.unipi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ψηφιακών Συστημάτων",
+    "name_en": "Digital Systems",
+    "rss_url": "https://www.ds.unipi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Χρηματοοικονομικής και Τραπεζικής Διοικητικής",
+    "name_en": "Finance and Banking Management",
+    "rss_url": "https://bankfin.unipi.gr/feed",
+    "type": "department"
+  }
+]

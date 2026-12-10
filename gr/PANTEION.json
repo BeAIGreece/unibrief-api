@@ -46,5 +46,11 @@
     "name_en": "Social Anthropology",
     "rss_url": "https://anthropology.panteion.gr/index.php/el/nea-anakoinoseis/nea-tou-tmimatos?format=feed&type=rss",
     "type": "department"
+  },
+  {
+    "name": "Διεθνών και Ευρωπαϊκών Σπουδών",
+    "name_en": "International and European Studies",
+    "rss_url": "https://deps.panteion.gr/?feed=rss2",
+    "type": "department"
   }
 ]

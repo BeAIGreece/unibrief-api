@@ -54,7 +54,7 @@ department itself (e.g. `Νομικής` / `Law`), not announcement prefixes
 ## Covered so far
 
 - **Greece (GR)** — 24 public universities in `gr.json` (source list: GRNET AAI participants, https://aai.grnet.gr/participants)
-- **Feeds verified live:** AUA, ASFA, AUEB, AUTH, DUTH, HUA, HMU, IHU, NTUA, PANTEION, UOWM → in their `gr/{SHORT}.json` files
+- **Feeds verified live:** AUA, ASFA, AUEB, AUTH, DUTH, HUA, HMU, IHU, NTUA, PANTEION, UNIPI, UOC, UOI, UPATRAS, UOWM, UTH → in their `gr/{SHORT}.json` files
 - Empty `[]` university files simply mean "no verified feed yet" — they are valid and the app must handle them.
 
 ## Adding a country / university / department

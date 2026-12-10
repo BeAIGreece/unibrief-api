@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "name": "Οικονομικών Επιστημών",
+    "name_en": "Economics",
+    "rss_url": "https://econ.uoi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Λογοθεραπείας",
+    "name_en": "Speech Therapy",
+    "rss_url": "https://slt.uoi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Νοσηλευτικής",
+    "name_en": "Nursing",
+    "rss_url": "https://nursing.uoi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Χημείας",
+    "name_en": "Chemistry",
+    "rss_url": "https://chem.uoi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Φυσικής",
+    "name_en": "Physics",
+    "rss_url": "https://physics.uoi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Φιλολογίας",
+    "name_en": "Philology",
+    "rss_url": "https://philology.uoi.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Ιστορίας και Αρχαιολογίας",
+    "name_en": "History and Archaeology",
+    "rss_url": "https://hist-arch.uoi.gr/news-categories/announcements/feed/",
+    "type": "department"
+  }
+]
