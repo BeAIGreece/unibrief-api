@@ -7,30 +7,114 @@
 <meta name="description" content="Static JSON API of RSS feeds from European universities. Hardcode countries.json; each file points to the next.">
 <style>
   :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; line-height: 1.55; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 920px; padding: 0 1rem; line-height: 1.55; }
   h1 { font-size: 1.8rem; margin-bottom: .2rem; }
+  h2 { margin-top: 2.2rem; }
   .sub { opacity: .75; margin-top: 0; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   pre { background: rgba(127,127,127,.14); padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
   th, td { border: 1px solid rgba(127,127,127,.35); padding: .45rem .6rem; text-align: left; font-size: .95rem; vertical-align: top; }
   a { word-break: break-all; }
+  nav a { margin-right: 1rem; }
   .empty { opacity: .55; }
   .meta { font-size: .85rem; opacity: .7; }
+  .card { border: 1px solid rgba(127,127,127,.35); border-radius: 8px; padding: 0 1rem 1rem; margin: 1rem 0; }
 </style>
 </head>
 <body>
 <h1>UniBrief.eu</h1>
-<p class="sub">RSS feeds from European universities — a static JSON API hosted on GitHub Pages.
-No server, no build step: hardcode one URL, every file points to the next.</p>
+<p class="sub">RSS feeds from European universities, served as static JSON via GitHub Pages at
+<code>api-rss-feeds.unibrief.eu</code> — built for the UniBrief.eu Android/iOS apps.
+No server, no build step, no proxy: the API only lists feed <em>URLs</em>; apps fetch each
+university's RSS directly.</p>
 
-<h2>Start here (the only hardcoded URL)</h2>
-<p><a href="countries.json">https://api-rss-feeds.unibrief.eu/countries.json</a></p>
-<pre>countries.json  →  gr.json  →  gr/DUTH.json  →  rss_url (the university's own feed)</pre>
-<p>Resolve each <code>file</code> relative to the current URL. Full spec in the
-<a href="https://github.com/BeAIGreece/unibrief-api/blob/main/README.md">README</a>.</p>
+<nav class="meta">
+  <a href="#how">How it works</a><a href="#schema">Schema</a><a href="#rules">Rules</a>
+  <a href="#layout">Layout</a><a href="#coverage">Coverage</a><a href="#contribute">Contribute</a>
+</nav>
 
-<h2>Greece (GR) — 24 universities, 17 with feeds, 147 feeds</h2>
+<h2 id="how">How the app navigates — hardcode ONE url</h2>
+<p>The app hardcodes a single URL. Every file then points to the next one:</p>
+<pre>STEP 1  GET  https://api-rss-feeds.unibrief.eu/countries.json      ← hardcode this
+        [{ "name": "Greece", "code": "GR", "file": "gr.json" }]
+
+STEP 2  GET  https://api-rss-feeds.unibrief.eu/gr.json             ← file from step 1
+        [{ "name": "…", "short": "DUTH", "domain": "duth.gr", "file": "gr/DUTH.json" }, …]
+
+STEP 3  GET  https://api-rss-feeds.unibrief.eu/gr/DUTH.json        ← file from step 2
+        [{ "name": "Νομικής", "name_en": "Law",
+           "rss_url": "https://law.duth.gr/feed/", "type": "department" }, …]
+
+STEP 4  fetch rss_url directly from the university (external feed, not proxied)</pre>
+<p>Rules for coding: resolve each <code>file</code> relative to the current URL; there are no paths
+to build and no base-url config. A level is just a JSON array — show each entry's <code>name</code>,
+follow its <code>file</code> until <code>rss_url</code> appears.</p>
+
+<h2 id="schema">Schema</h2>
+<table>
+<thead><tr><th>Level</th><th>File</th><th>Fields</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>countries.json</code></td><td><code>name</code>, <code>code</code>, <code>file</code></td></tr>
+<tr><td>2</td><td><code>{cc}.json</code> (e.g. <code>gr.json</code>)</td><td><code>name</code>, <code>short</code>, <code>domain</code>, <code>file</code></td></tr>
+<tr><td>3</td><td><code>{cc}/{SHORT}.json</code></td><td><code>name</code> (simple department name), <code>name_en</code>, <code>rss_url</code>, <code>type</code> (<code>main</code> | <code>department</code>)</td></tr>
+</tbody>
+</table>
+<div class="card">
+<h3>Example — <a href="gr/DUTH.json">gr/DUTH.json</a> (first entries)</h3>
+<pre>{
+  "name": "Δημοκρίτειο Πανεπιστήμιο Θράκης",
+  "name_en": "Democritus University of Thrace",
+  "rss_url": "https://duth.gr/feed/",
+  "type": "main"
+},
+{
+  "name": "Νομικής",
+  "name_en": "Law",
+  "rss_url": "https://law.duth.gr/feed/",
+  "type": "department"
+}</pre>
+</div>
+
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Keep only <strong>one RSS feed per department</strong> (and one <code>main</code> feed per university):
+if a department exposes several feeds (general, category, tag), pick a single representative
+announcement feed for it.</li>
+<li>Use the <strong>simplest department name</strong> for <code>name</code> / <code>name_en</code> — just the department
+itself (e.g. <code>Νομικής</code> / <code>Law</code>), not announcement prefixes (<code>Ανακοινώσεις - …</code>),
+university suffixes (<code>… ΑΠΘ</code>), or category words (<code>Νέα</code>, <code>News</code>).</li>
+<li>Only <strong>live-verified</strong> feeds are listed (HTTP 200, parseable RSS/Atom). Dead or
+HTML-only sources are left out.</li>
+<li>Static JSON only — no server, build, proxy, or mirroring of RSS content.</li>
+</ul>
+
+<h2 id="layout">Folder layout</h2>
+<pre>/countries.json          ← step 1: list of countries  [{name, code, file}]
+/gr.json                 ← step 2: universities of Greece  [{name, short, domain, file}]
+/gr/DUTH.json            ← step 3: departments/feeds of one university  [{name, name_en, rss_url, type}]
+/gr/AUEB.json
+/gr/AUA.json             ← "[]" until feeds are verified and added
+…</pre>
+
+<h2 id="coverage">Covered so far</h2>
+<ul>
+<li><strong>Greece (GR)</strong> — 24 public universities in <code>gr.json</code>
+(source list: <a href="https://aai.grnet.gr/participants">GRNET AAI participants</a>).</li>
+<li><strong>Feeds verified live:</strong> AUA, AUTH, ASFA, AUEB, DUTH, HUA, HMU, IHU, NTUA, PANTEION, UOC, UOI, UPATRAS, UNIPI, UTH, UOWM, UAEGEAN → in their <code>gr/{SHORT}.json</code> files (147 feeds total).</li>
+<li>Empty <code>[]</code> university files simply mean “no verified feed yet” — they are valid and the app must handle them.</li>
+</ul>
+
+<h2 id="contribute">Adding a country / university / department</h2>
+<p>Quickest: open an issue with the <strong>“New University / Department Addition”</strong> form —
+simplest department name, English name, short code, RSS URL:</p>
+<p><a href="https://github.com/BeAIGreece/unibrief-api/issues/new?template=new-university.yml">github.com/BeAIGreece/unibrief-api/issues/new</a></p>
+<p>Or by PR: create the JSON following the schema above, then link it from the level above
+(<code>file</code> field). Verify the feed loads before submitting.</p>
+<p>Full spec: <a href="https://github.com/BeAIGreece/unibrief-api/blob/main/README.md">README.md</a> ·
+Source repo: <a href="https://github.com/BeAIGreece/unibrief-api">github.com/BeAIGreece/unibrief-api</a></p>
+
+<h2 id="directory">Greece (GR) — 24 universities, 17 with feeds, 147 feeds</h2>
 <p class="meta">Static snapshot baked into this page — it makes no network calls and performs no live
 status checks. Feeds were verified live (HTTP 200, parseable RSS/Atom) when added; “—” means
 no feed verified yet for that university.</p>
