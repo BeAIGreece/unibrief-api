@@ -8,9 +8,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **UniBrief structure**: `data/countries/` (one JSON per country) → `data/universities/` (one JSON per country) → `data/universities/{SHORT}/departments.json` (per-university department RSS feeds).
+        **UniBrief structure** (each file points to the next): `countries.json` → `{cc}.json` → `{cc}/{SHORT}.json` (departments with direct `rss_url`).
 
-        **Before submitting:** open your RSS URL and copy the exact `<channel><title>` (that becomes `name`); add the official English translation as `name_en`. A maintainer will then add it to `data/universities/{SHORT}/departments.json` **and** mirror it in `data/universities/greek-unis.json`.
+        **Before submitting:** open your RSS URL and copy the exact `<channel><title>` (that becomes `name`); add the official English translation as `name_en`. A maintainer then adds it to `{cc}/{SHORT}.json`.
   - type: input
     id: full-name
     attributes:

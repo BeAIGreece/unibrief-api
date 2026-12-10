@@ -2,28 +2,24 @@
   {
     "name": "Δημοκρίτειο Πανεπιστήμιο Θράκης",
     "name_en": "Democritus University of Thrace",
-    "short": "DUTH",
     "rss_url": "https://duth.gr/feed/",
     "type": "main"
   },
   {
     "name": "Τμήμα Νομικής",
     "name_en": "Department of Law",
-    "short": "DUTH_LAW",
     "rss_url": "https://law.duth.gr/feed/",
     "type": "department"
   },
   {
     "name": "Τμήμα Πολιτικών Μηχανικών",
     "name_en": "School of Civil Engineering",
-    "short": "DUTH_CIVIL",
     "rss_url": "https://civil.duth.gr/feed/",
     "type": "department"
   },
   {
     "name": "Ιατρική Σχολή Δ.Π.Θ.",
     "name_en": "School of Medicine",
-    "short": "DUTH_MED",
     "rss_url": "https://med.duth.gr/feed/",
     "type": "department"
   }

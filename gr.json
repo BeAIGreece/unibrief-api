@@ -1,161 +1,146 @@
 [
   {
     "name": "Agricultural University of Athens",
+    "short": "AUA",
     "domain": "aua.gr",
-    "short": "AUA"
+    "file": "gr/AUA.json"
   },
   {
     "name": "Aristotle University of Thessaloniki",
+    "short": "AUTH",
     "domain": "auth.gr",
-    "short": "AUTH"
+    "file": "gr/AUTH.json"
   },
   {
     "name": "Athens School of Fine Arts",
+    "short": "ASFA",
     "domain": "asfa.gr",
-    "short": "ASFA"
+    "file": "gr/ASFA.json"
   },
   {
     "name": "Athens University of Economics and Business",
-    "domain": "aueb.gr",
     "short": "AUEB",
-    "departments": [
-      {
-        "name": "Οικονομικό Πανεπιστήμιο Αθηνών",
-        "name_en": "Athens University of Economics and Business",
-        "short": "AUEB",
-        "rss_url": "https://www.aueb.gr/el/rss.xml",
-        "type": "main"
-      }
-    ]
+    "domain": "aueb.gr",
+    "file": "gr/AUEB.json"
   },
   {
     "name": "Democritus University of Thrace",
-    "domain": "duth.gr",
     "short": "DUTH",
-    "departments": [
-      {
-        "name": "Δημοκρίτειο Πανεπιστήμιο Θράκης",
-        "name_en": "Democritus University of Thrace",
-        "short": "DUTH",
-        "rss_url": "https://duth.gr/feed/",
-        "type": "main"
-      },
-      {
-        "name": "Τμήμα Νομικής",
-        "name_en": "Department of Law",
-        "short": "DUTH_LAW",
-        "rss_url": "https://law.duth.gr/feed/",
-        "type": "department"
-      },
-      {
-        "name": "Τμήμα Πολιτικών Μηχανικών",
-        "name_en": "School of Civil Engineering",
-        "short": "DUTH_CIVIL",
-        "rss_url": "https://civil.duth.gr/feed/",
-        "type": "department"
-      },
-      {
-        "name": "Ιατρική Σχολή Δ.Π.Θ.",
-        "name_en": "School of Medicine",
-        "short": "DUTH_MED",
-        "rss_url": "https://med.duth.gr/feed/",
-        "type": "department"
-      }
-    ]
+    "domain": "duth.gr",
+    "file": "gr/DUTH.json"
   },
   {
     "name": "Harokopio University",
+    "short": "HUA",
     "domain": "hua.gr",
-    "short": "HUA"
+    "file": "gr/HUA.json"
   },
   {
     "name": "Hellenic Mediterranean University",
+    "short": "HMU",
     "domain": "nmc.hmu.gr",
-    "short": "HMU"
+    "file": "gr/HMU.json"
   },
   {
     "name": "Hellenic Open University",
+    "short": "HOU",
     "domain": "eap.gr",
-    "short": "HOU"
+    "file": "gr/HOU.json"
   },
   {
     "name": "International Hellenic University",
+    "short": "IHU",
     "domain": "ihu.gr",
-    "short": "IHU"
+    "file": "gr/IHU.json"
   },
   {
     "name": "Ionian University",
+    "short": "IONION",
     "domain": "ionio.gr",
-    "short": "IONION"
+    "file": "gr/IONION.json"
   },
   {
     "name": "National Technical University of Athens",
+    "short": "NTUA",
     "domain": "ntua.gr",
-    "short": "NTUA"
+    "file": "gr/NTUA.json"
   },
   {
     "name": "National and Kapodistrian University of Athens",
+    "short": "UOA",
     "domain": "uoa.gr",
-    "short": "UOA"
+    "file": "gr/UOA.json"
   },
   {
     "name": "Panteion University of social and political sciences",
+    "short": "PANTEION",
     "domain": "panteion.gr",
-    "short": "PANTEION"
+    "file": "gr/PANTEION.json"
   },
   {
     "name": "Technical University of Crete",
+    "short": "TUC",
     "domain": "tuc.gr",
-    "short": "TUC"
+    "file": "gr/TUC.json"
   },
   {
     "name": "University of Crete",
+    "short": "UOC",
     "domain": "uoc.gr",
-    "short": "UOC"
+    "file": "gr/UOC.json"
   },
   {
     "name": "University of Ioannina",
+    "short": "UOI",
     "domain": "uoi.gr",
-    "short": "UOI"
+    "file": "gr/UOI.json"
   },
   {
     "name": "University of Macedonia",
+    "short": "UOM",
     "domain": "uom.gr",
-    "short": "UOM"
+    "file": "gr/UOM.json"
   },
   {
     "name": "University of Patras",
+    "short": "UPATRAS",
     "domain": "upatras.gr",
-    "short": "UPATRAS"
+    "file": "gr/UPATRAS.json"
   },
   {
     "name": "University of Piraeus",
+    "short": "UNIPI",
     "domain": "unipi.gr",
-    "short": "UNIPI"
+    "file": "gr/UNIPI.json"
   },
   {
     "name": "University of Thessaly",
+    "short": "UTH",
     "domain": "uth.gr",
-    "short": "UTH"
+    "file": "gr/UTH.json"
   },
   {
     "name": "University of West Attica",
+    "short": "UNIWA",
     "domain": "uniwa.gr",
-    "short": "UNIWA"
+    "file": "gr/UNIWA.json"
   },
   {
     "name": "University of Western Macedonia",
+    "short": "UOWM",
     "domain": "uowm.gr",
-    "short": "UOWM"
+    "file": "gr/UOWM.json"
   },
   {
     "name": "University of the Aegean",
+    "short": "UAEGEAN",
     "domain": "aegean.gr",
-    "short": "UAEGEAN"
+    "file": "gr/UAEGEAN.json"
   },
   {
     "name": "University of the Peloponnese",
+    "short": "UOP",
     "domain": "uop.gr",
-    "short": "UOP"
+    "file": "gr/UOP.json"
   }
 ]
