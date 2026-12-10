@@ -57,16 +57,49 @@ Each university entry contains:
 
 ## Per-University Department RSS Feeds
 
-Within each university folder, departments have their own RSS feed files:
+Within each university folder, `departments.json` lists the main feed plus one
+entry per department (each with its own live RSS URL — the app fetches the URLs
+directly from the universities, nothing is proxied or mirrored here):
 
 ```
-data/universities/greek-unis.json   <- master list
-data/universities/AUA/              <- folder per university short code
-  └─ departments.json               <- list of departments with RSS URLs
-  └─ dept-name1-rss.xml             <- RSS feed for department 1
-  └─ dept-name2-rss.xml             <- RSS feed for department 2
-  └─ ...
+data/universities/greek-unis.json   <- master list (incl. embedded departments)
+data/universities/DUTH/             <- folder per university short code
+  └─ departments.json               <- [{name, name_en, short, rss_url, type}]
+data/universities/AUEB/
+  └─ departments.json
 ```
+
+**Department entry fields**
+
+| Field | Source |
+|---|---|
+| `name` | Exact `<title>` of the RSS `<channel>` (verified live) |
+| `name_en` | Official English translation |
+| `short` | `{UNI}_{DEPT}` (e.g. `DUTH_LAW`); the main feed uses the uni code |
+| `rss_url` | Live RSS/Atom URL |
+| `type` | `main` or `department` |
+
+**Example — `data/universities/DUTH/departments.json`**
+
+```json
+[
+  { "name": "Δημοκρίτειο Πανεπιστήμιο Θράκης", "name_en": "Democritus University of Thrace", "short": "DUTH", "rss_url": "https://duth.gr/feed/", "type": "main" },
+  { "name": "Τμήμα Νομικής", "name_en": "Department of Law", "short": "DUTH_LAW", "rss_url": "https://law.duth.gr/feed/", "type": "department" },
+  { "name": "Τμήμα Πολιτικών Μηχανικών", "name_en": "School of Civil Engineering", "short": "DUTH_CIVIL", "rss_url": "https://civil.duth.gr/feed/", "type": "department" },
+  { "name": "Ιατρική Σχολή Δ.Π.Θ.", "name_en": "School of Medicine", "short": "DUTH_MED", "rss_url": "https://med.duth.gr/feed/", "type": "department" }
+]
+```
+
+**Example — `data/universities/AUEB/departments.json`**
+
+```json
+[
+  { "name": "Οικονομικό Πανεπιστήμιο Αθηνών", "name_en": "Athens University of Economics and Business", "short": "AUEB", "rss_url": "https://www.aueb.gr/el/rss.xml", "type": "main" }
+]
+```
+
+> **Adding rule:** verify both names — open the feed URL and copy the channel
+> `<title>` into `name`; use the official English name for `name_en`.
 
 The **app (Android/iOS)** will read from the master `countries` JSON first, then select a country, then browse universities, then per-university departments — all driven by these files.
 
