@@ -1,0 +1,23 @@
+---
+name: New University / Department Addition
+description: Add a new university or department RSS feed to UniBrief
+title: "[Addition] "
+labels: ["addition", "data"]
+assignees: []
+---
+
+## 📚 New University / Department Addition
+
+### University Information
+- **Full name**: 
+- **Short code** (3-5 chars): 
+- **Domain**: 
+- **Country**: 
+
+### Department RSS Feeds (add as needed)
+- Department name: 
+  - RSS URL: 
+  - Feed type: (news, research, events, etc.)
+
+### Additional Context
+- Any relevant notes about the RSS feed format or requirements

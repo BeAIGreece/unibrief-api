@@ -1,0 +1,11 @@
+{
+  "apiBaseUrl": "https://api-rss-feeds.unibrief.eu",
+  "githubPagesBaseUrl": "https://unibrief-api.github.io",
+  "dataPaths": {
+    "countries": "data/countries",
+    "universities": "data/universities"
+  },
+  "navigateFlow": [
+    "countries -> select country -> country unis -> select university -> university departments -> department rss feeds"
+  ]
+}

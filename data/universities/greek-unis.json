@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Agricultural University of Athens",
+    "domain": "aua.gr",
+    "short": "AUA"
+  },
+  {
+    "name": "Aristotle University of Thessaloniki",
+    "domain": "auth.gr",
+    "short": "AUTH"
+  },
+  {
+    "name": "Athens School of Fine Arts",
+    "domain": "asfa.gr",
+    "short": "ASFA"
+  },
+  {
+    "name": "Athens University of Economics and Business",
+    "domain": "aueb.gr",
+    "short": "AUEB"
+  },
+  {
+    "name": "Democritus University of Thrace",
+    "domain": "duth.gr",
+    "short": "DUTH"
+  },
+  {
+    "name": "Harokopio University",
+    "domain": "hua.gr",
+    "short": "HUA"
+  },
+  {
+    "name": "Hellenic Mediterranean University",
+    "domain": "nmc.hmu.gr",
+    "short": "HMU"
+  },
+  {
+    "name": "Hellenic Open University",
+    "domain": "eap.gr",
+    "short": "HOU"
+  },
+  {
+    "name": "International Hellenic University",
+    "domain": "ihu.gr",
+    "short": "IHU"
+  },
+  {
+    "name": "Ionian University",
+    "domain": "ionio.gr",
+    "short": "IONION"
+  },
+  {
+    "name": "National Technical University of Athens",
+    "domain": "ntua.gr",
+    "short": "NTUA"
+  },
+  {
+    "name": "National and Kapodistrian University of Athens",
+    "domain": "uoa.gr",
+    "short": "UOA"
+  },
+  {
+    "name": "Panteion University of social and political sciences",
+    "domain": "panteion.gr",
+    "short": "PANTEION"
+  },
+  {
+    "name": "Technical University of Crete",
+    "domain": "tuc.gr",
+    "short": "TUC"
+  },
+  {
+    "name": "University of Crete",
+    "domain": "uoc.gr",
+    "short": "UOC"
+  },
+  {
+    "name": "University of Ioannina",
+    "domain": "uoi.gr",
+    "short": "UOI"
+  },
+  {
+    "name": "University of Macedonia",
+    "domain": "uom.gr",
+    "short": "UOM"
+  },
+  {
+    "name": "University of Patras",
+    "domain": "upatras.gr",
+    "short": "UPATRAS"
+  },
+  {
+    "name": "University of Piraeus",
+    "domain": "unipi.gr",
+    "short": "UNIPI"
+  },
+  {
+    "name": "University of Thessaly",
+    "domain": "uth.gr",
+    "short": "UTH"
+  },
+  {
+    "name": "University of West Attica",
+    "domain": "uniwa.gr",
+    "short": "UNIWA"
+  },
+  {
+    "name": "University of Western Macedonia",
+    "domain": "uowm.gr",
+    "short": "UOWM"
+  },
+  {
+    "name": "University of the Aegean",
+    "domain": "aegean.gr",
+    "short": "UAEGEAN"
+  },
+  {
+    "name": "University of the Peloponnese",
+    "domain": "uop.gr",
+    "short": "UOP"
+  }
+]
