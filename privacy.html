@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniBrief.eu — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the UniBrief.eu static JSON API and the UniBrief Android app. No accounts, no analytics, no tracking — bookmarks stay on your device.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 920px; padding: 0 1rem; line-height: 1.6; }
+  h1 { font-size: 1.8rem; margin-bottom: .2rem; }
+  h2 { margin-top: 2rem; }
+  .sub { opacity: .75; margin-top: 0; }
+  a { word-break: break-all; }
+  .meta { font-size: .85rem; opacity: .7; }
+  .card { border: 1px solid rgba(127,127,127,.35); border-radius: 8px; padding: 0 1rem 1rem; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy</h1>
+<p class="sub">UniBrief.eu — static JSON API (<code>api-rss-feeds.unibrief.eu</code>) and the UniBrief Android app</p>
+<p class="meta">Effective date: 10 December 2026 · Last updated: 10 December 2026</p>
+
+<div class="card">
+<h2>In short</h2>
+<p><strong>We do not collect, sell, or share your personal data.</strong> UniBrief has no accounts,
+no sign-in, no analytics, no advertising, and no tracking. The Android app stores your bookmarks
+locally on your device only. This website is a fully static page: it makes no network calls of its
+own and sets no cookies.</p>
+</div>
+
+<h2>Who we are</h2>
+<p>UniBrief.eu is an open-source project that lists RSS feeds from European universities as static
+JSON, hosted on GitHub Pages, plus an Android RSS reader app
+(<a href="https://github.com/BeAIGreece/unibrief-android-app">github.com/BeAIGreece/unibrief-android-app</a>).
+The API at <code>api-rss-feeds.unibrief.eu</code> only publishes feed URLs — it does not proxy or
+mirror any university's content.</p>
+
+<h2>Data we collect</h2>
+<p><strong>None.</strong> We operate no backend server, database, or account system, and the Android app
+contains no analytics, crash-reporting, or advertising SDKs. We cannot see how you use the app,
+which feeds you read, or which articles you bookmark.</p>
+
+<h2>Data stored on your device</h2>
+<p>The Android app stores data <strong>only on your device</strong>, in a local Room database:</p>
+<ul>
+<li><strong>Bookmarks</strong> — articles you save are stored locally so you can read them offline.</li>
+<li><strong>App preferences</strong> — settings such as your chosen theme.</li>
+</ul>
+<p>This data never leaves your device, is not synced to any server, and is deleted when you delete
+the bookmark, clear the app's storage, or uninstall the app.</p>
+
+<h2>Network requests the app and website make</h2>
+<p>To provide content, requests are made directly from your device to third-party servers.
+As with any internet request, those servers technically receive your device's IP address and
+may log the request (time, URL, user agent) according to their own policies:</p>
+<ul>
+<li><strong>UniBrief JSON API</strong> (<code>api-rss-feeds.unibrief.eu</code>, hosted on GitHub Pages) —
+country, university, and department feed listings. GitHub may log requests to serve these files.</li>
+<li><strong>University servers</strong> — when the app opens a feed or an article, it fetches the RSS/Atom
+feed and the article page <em>directly</em> from that university's own server (never through us).
+Some university feeds are served over HTTP because that is all the university offers.</li>
+<li><strong>Google Favicon service</strong> — the app loads university favicon logos via Google's
+favicon service (<code>google.com/s2/favicons</code>); that request reveals the university's domain
+to Google.</li>
+<li><strong>Article images</strong> — thumbnails shown in article lists are loaded directly from the
+universities' servers.</li>
+</ul>
+
+<h2>Cookies and tracking</h2>
+<p>This website sets no cookies and uses no analytics or tracking. The in-app article reader uses
+Android WebView to display university article pages; those pages may set their own cookies
+according to each university's policy. The app itself sets no tracking cookies.</p>
+
+<h2>Sharing</h2>
+<p>We do not sell or share personal data — we don't collect any. The only data that ever leaves your
+device goes directly to the services listed above (GitHub Pages, the universities themselves,
+Google's favicon service) to fetch the content you requested.</p>
+
+<h2>Security</h2>
+<p>The JSON API is served over HTTPS from GitHub Pages. Because some universities serve feeds over
+plain HTTP, cleartext traffic is allowed in the app for those feeds only; articles are displayed
+as published by the universities.</p>
+
+<h2>Your rights</h2>
+<p>Because we collect no personal data and have no user accounts, there is nothing for us to
+provide, correct, export, or delete on your behalf. Data stored by the app lives solely on your
+device and is under your control at all times. If you believe a university feed listed in our API
+should be removed, please open an issue (see below).</p>
+
+<h2>Children</h2>
+<p>UniBrief is a general-purpose news reader and is not directed at children. It collects no data
+from any user, regardless of age.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the updated version will be published on this page with a new
+“Last updated” date. The policy corresponds to the open-source code in our repositories, so you
+can always verify these statements yourself.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy or the project? Open an issue on GitHub:
+<a href="https://github.com/BeAIGreece/unibrief-api/issues">github.com/BeAIGreece/unibrief-api/issues</a>
+· Source: <a href="https://github.com/BeAIGreece/unibrief-api">github.com/BeAIGreece/unibrief-api</a></p>
+
+<p class="meta"><a href="index.html">← Back to UniBrief.eu API documentation</a></p>
+</body>
+</html>
