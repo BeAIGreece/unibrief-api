@@ -20,6 +20,18 @@
   .empty { opacity: .55; }
   .meta { font-size: .85rem; opacity: .7; }
   .card { border: 1px solid rgba(127,127,127,.35); border-radius: 8px; padding: 0 1rem 1rem; margin: 1rem 0; }
+  .filters { border: 1px solid rgba(127,127,127,.35); border-radius: 8px; padding: .8rem 1rem; margin: 0 0 1rem; }
+  .filters .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: .45rem 0; }
+  .filters label { display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; }
+  .filters input, .filters select { font: inherit; font-size: .95rem; padding: .3rem .45rem; max-width: 100%; }
+  .filters .grow { flex: 1 1 240px; }
+  .filters button { font: inherit; padding: .35rem .8rem; cursor: pointer; }
+  .filters details { font-size: .9rem; }
+  .filters summary { cursor: pointer; font-weight: 600; }
+  .filters .hint { font-size: .8rem; opacity: .7; }
+  .pager { display: flex; gap: .6rem; align-items: center; margin: .4rem 0 0; font-size: .9rem; }
+  .pager button { font: inherit; padding: .25rem .7rem; cursor: pointer; }
+  .pager button:disabled { opacity: .45; cursor: default; }
 </style>
 </head>
 <body>
@@ -116,6 +128,71 @@ Source repo: <a href="https://github.com/BeAIGreece/unibrief-api">github.com/BeA
 
 <h2 id="directory">Universities &amp; feeds</h2>
 <p class="meta" id="directory-meta">Loading <code>countries.json</code> …</p>
+
+<form class="filters" id="filters" role="search" onsubmit="return false">
+  <div class="row">
+    <label class="grow">Search
+      <input id="f-q" type="search" placeholder="name, short, domain or feed… e.g. Κοινωνικής, Social Work, aua.gr" autocomplete="off">
+    </label>
+    <button type="button" id="f-clear">Clear</button>
+    <button type="button" id="f-apply">Apply</button>
+  </div>
+  <details id="f-advanced">
+    <summary>Advanced search</summary>
+    <div class="row">
+      <label>Field
+        <select id="f-field">
+          <option value="all">All fields</option>
+          <option value="name">University name</option>
+          <option value="short">Short code</option>
+          <option value="domain">Domain</option>
+          <option value="feed-name">Feed name</option>
+          <option value="feed-en">Feed name (EN)</option>
+          <option value="feed-url">Feed URL</option>
+        </select>
+      </label>
+      <label>Match
+        <select id="f-mode">
+          <option value="contains">Contains</option>
+          <option value="starts">Starts with</option>
+          <option value="exact">Exactly</option>
+        </select>
+      </label>
+      <label>Feed type
+        <select id="f-type">
+          <option value="all">All types</option>
+          <option value="main">main only</option>
+          <option value="department">department only</option>
+          <option value="none">no feeds</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="f-sort">
+          <option value="file">File order (gr.json)</option>
+          <option value="name">University name A–Z</option>
+          <option value="short">Short code A–Z</option>
+          <option value="feeds-desc">Most feeds first</option>
+          <option value="feeds-asc">Fewest feeds first</option>
+        </select>
+      </label>
+      <label>Per page
+        <select id="f-limit">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="0">All</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint">Basic search above matches university/feed text in any field. Advanced narrows it to one field with contains / starts-with / exact matching, filters by feed type, and sorts/paginates the results. Press Apply or Enter; Clear resets everything.</p>
+  </details>
+  <p class="meta" id="filter-meta" role="status"></p>
+  <div class="pager" id="pager" hidden>
+    <button type="button" id="page-prev">← Prev</button>
+    <span id="page-info"></span>
+    <button type="button" id="page-next">Next →</button>
+  </div>
+</form>
 <table>
 <thead><tr><th>University</th><th>Short</th><th>Domain</th><th>File</th><th>Department feeds</th></tr></thead>
 <tbody id="directory-body">
@@ -128,6 +205,7 @@ Source repo: <a href="https://github.com/BeAIGreece/unibrief-api">github.com/BeA
 // Live directory: follow the same chain the apps use (README "How the app navigates"):
 //   countries.json -> {cc}.json -> {cc}/{SHORT}.json [{name, name_en, rss_url, type}]
 // `file` values are resolved relative to the current URL — no base-url config, no baked-in data.
+// Search/filter/sort/paginate run client-side over the loaded data (no extra fetches).
 async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(url + ' → HTTP ' + res.status);
@@ -136,53 +214,165 @@ async function fetchJson(url) {
 function cell(text) { const td = document.createElement('td'); td.textContent = text; return td; }
 function link(href, text) { const a = document.createElement('a'); a.href = href; a.textContent = text; return a; }
 
-async function loadDirectory() {
-  const body = document.getElementById('directory-body');
-  const meta = document.getElementById('directory-meta');
-  const heading = document.getElementById('directory');
+let DATA = []; // [{name, short, domain, file, feeds:[...] | null, error}]
+let page = 0;
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s || '').toLocaleLowerCase('el');
+
+function matchValue(value, q, mode) {
+  const v = norm(value);
+  return mode === 'exact' ? v === q : mode === 'starts' ? v.startsWith(q) : v.includes(q);
+}
+function fieldHit(uni, field, q, mode) {
+  if (!q) return true;
+  switch (field) {
+    case 'name': return matchValue(uni.name, q, mode);
+    case 'short': return matchValue(uni.short, q, mode);
+    case 'domain': return matchValue(uni.domain, q, mode);
+    case 'feed-name': return (uni.feeds || []).some((f) => matchValue(f.name, q, mode));
+    case 'feed-en': return (uni.feeds || []).some((f) => matchValue(f.name_en, q, mode));
+    case 'feed-url': return (uni.feeds || []).some((f) => matchValue(f.rss_url, q, mode));
+    default: // all: university fields or any feed field
+      return [uni.name, uni.short, uni.domain].some((v) => matchValue(v, q, mode)) ||
+        (uni.feeds || []).some((f) => [f.name, f.name_en, f.rss_url].some((v) => matchValue(v, q, mode)));
+  }
+}
+function getFilters() {
+  return {
+    q: norm($('f-q').value.trim()),
+    field: $('f-field').value,
+    mode: $('f-mode').value,
+    type: $('f-type').value,
+    sort: $('f-sort').value,
+    limit: parseInt($('f-limit').value, 10) || 0,
+  };
+}
+function typeHit(uni, type) {
+  if (type === 'all') return true;
+  if (type === 'none') return !uni.feeds || uni.feeds.length === 0;
+  return (uni.feeds || []).some((f) => f.type === type);
+}
+function sortData(list, sort) {
+  const byName = (a, b) => norm(a.name).localeCompare(norm(b.name), 'el');
+  const byShort = (a, b) => norm(a.short).localeCompare(norm(b.short));
+  const byCount = (dir) => (a, b) => ((a.feeds || []).length - (b.feeds || []).length) * dir;
+  if (sort === 'name') return list.slice().sort(byName);
+  if (sort === 'short') return list.slice().sort(byShort);
+  if (sort === 'feeds-desc') return list.slice().sort(byCount(-1));
+  if (sort === 'feeds-asc') return list.slice().sort(byCount(1));
+  return list; // file order = order in gr.json
+}
+
+function renderRow(uni) {
+  const tr = document.createElement('tr');
+  tr.append(cell(uni.name), cell(uni.short), cell(uni.domain));
+  const fileTd = document.createElement('td');
+  fileTd.append(link(new URL(uni.file, location.href), uni.file));
+  tr.append(fileTd);
+  const feedsTd = document.createElement('td');
+  if (uni.error) {
+    feedsTd.textContent = 'Failed to load ' + uni.file + ' (' + uni.error + ')';
+  } else if (uni.feeds && uni.feeds.length) {
+    uni.feeds.forEach((f, i) => {
+      if (i) feedsTd.append(document.createElement('br'));
+      feedsTd.append(link(f.rss_url, f.name));
+      const m = document.createElement('span'); m.className = 'meta';
+      m.textContent = ' (' + (f.name_en || '') + ', ' + (f.type || '') + ')';
+      feedsTd.append(m);
+    });
+  } else {
+    feedsTd.innerHTML = '<span class="empty">—</span>';
+  }
+  tr.append(feedsTd);
+  return tr;
+}
+
+function applyFilters(resetPage) {
+  if (resetPage) page = 0;
+  const f = getFilters();
+  let list = DATA.filter((u) => fieldHit(u, f.field, f.q, f.mode) && typeHit(u, f.type));
+  list = sortData(list, f.sort);
+  const totalFeeds = list.reduce((n, u) => n + (u.feeds ? u.feeds.length : 0), 0);
+  const pages = f.limit ? Math.max(1, Math.ceil(list.length / f.limit)) : 1;
+  if (page >= pages) page = pages - 1;
+  const slice = f.limit ? list.slice(page * f.limit, page * f.limit + f.limit) : list;
+  const body = $('directory-body');
   body.replaceChildren();
-  let universities = 0, withFeeds = 0, feedCount = 0;
+  if (!slice.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 5; td.className = 'empty';
+    td.textContent = 'No universities match the current search/filters.';
+    tr.append(td); body.append(tr);
+  } else {
+    slice.forEach((u) => body.append(renderRow(u)));
+  }
+  const active = f.q || f.type !== 'all' || f.field !== 'all' || f.mode !== 'contains' || f.sort !== 'file';
+  $('filter-meta').textContent = active
+    ? 'Showing ' + list.length + ' of ' + DATA.length + ' universities (' + totalFeeds + ' feeds)' +
+      (f.q ? ' · search: “' + $('f-q').value.trim() + '”' : '') +
+      (f.type !== 'all' ? ' · type: ' + f.type : '') +
+      (!f.limit || pages > 1 ? ' · page ' + (page + 1) + '/' + pages : '')
+    : 'All ' + DATA.length + ' universities';
+  const pager = $('pager');
+  pager.hidden = !(f.limit && pages > 1);
+  if (!pager.hidden) {
+    $('page-info').textContent = 'Page ' + (page + 1) + ' of ' + pages;
+    $('page-prev').disabled = page === 0;
+    $('page-next').disabled = page >= pages - 1;
+  }
+}
+
+function clearFilters() {
+  $('f-q').value = '';
+  $('f-field').value = 'all';
+  $('f-mode').value = 'contains';
+  $('f-type').value = 'all';
+  $('f-sort').value = 'file';
+  $('f-limit').value = '25';
+  page = 0;
+  applyFilters(true);
+}
+
+function bindSearch() {
+  let timer;
+  $('f-q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => applyFilters(true), 150); });
+  $('f-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyFilters(true); } });
+  $('f-apply').addEventListener('click', () => applyFilters(true));
+  $('f-clear').addEventListener('click', clearFilters);
+  ['f-field', 'f-mode', 'f-type', 'f-sort', 'f-limit'].forEach((id) =>
+    $(id).addEventListener('change', () => applyFilters(true)));
+  $('page-prev').addEventListener('click', () => { if (page > 0) { page--; applyFilters(false); } });
+  $('page-next').addEventListener('click', () => { page++; applyFilters(false); });
+  document.querySelectorAll('#filters select, #filters input').forEach((el) =>
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyFilters(true); } }));
+}
+
+async function loadDirectory() {
+  const body = $('directory-body');
   try {
     const countries = await fetchJson(new URL('countries.json', location.href));
+    DATA = [];
     for (const country of countries) {
       const list = await fetchJson(new URL(country.file, location.href));
-      const rows = await Promise.all(list.map(async (uni) => {
-        universities++;
-        const tr = document.createElement('tr');
-        tr.append(cell(uni.name), cell(uni.short), cell(uni.domain));
-        const fileTd = document.createElement('td');
-        fileTd.append(link(new URL(uni.file, location.href), uni.file));
-        tr.append(fileTd);
-        const feedsTd = document.createElement('td');
-        try {
-          const feeds = await fetchJson(new URL(uni.file, location.href));
-          if (feeds.length) {
-            withFeeds++; feedCount += feeds.length;
-            feeds.forEach((f, i) => {
-              if (i) feedsTd.append(document.createElement('br'));
-              feedsTd.append(link(f.rss_url, f.name));
-              const m = document.createElement('span'); m.className = 'meta';
-              m.textContent = ' (' + (f.name_en || '') + ', ' + (f.type || '') + ')';
-              feedsTd.append(m);
-            });
-          } else {
-            feedsTd.innerHTML = '<span class="empty">—</span>';
-          }
-        } catch (e) {
-          feedsTd.textContent = 'Failed to load ' + uni.file + ' (' + e.message + ')';
-        }
-        tr.append(feedsTd);
-        return tr;
+      const loaded = await Promise.all(list.map(async (uni) => {
+        const entry = { name: uni.name, short: uni.short, domain: uni.domain, file: uni.file, feeds: null, error: null };
+        try { entry.feeds = await fetchJson(new URL(uni.file, location.href)); }
+        catch (e) { entry.error = e.message; }
+        return entry;
       }));
-      rows.forEach((tr) => body.append(tr));
+      DATA.push(...loaded);
     }
-    heading.textContent = 'Universities & feeds — ' + universities + ' universities, ' + withFeeds + ' with feeds, ' + feedCount + ' feeds';
-    meta.textContent = 'Loaded live from countries.json → gr.json → gr/{SHORT}.json (same chain the apps follow). “—” means no feed verified yet for that university.';
+    const withFeeds = DATA.filter((u) => u.feeds && u.feeds.length).length;
+    const feedCount = DATA.reduce((n, u) => n + (u.feeds ? u.feeds.length : 0), 0);
+    $('directory').textContent = 'Universities & feeds — ' + DATA.length + ' universities, ' + withFeeds + ' with feeds, ' + feedCount + ' feeds';
+    $('directory-meta').textContent = 'Loaded live from countries.json → gr.json → gr/{SHORT}.json (same chain the apps follow). “—” means no feed verified yet for that university. Use the search/filters above to narrow the table.';
+    bindSearch();
+    applyFilters(true);
   } catch (e) {
     body.innerHTML = '<tr><td colspan="5" class="empty"></td></tr>';
-    const td = body.querySelector('td');
-    td.textContent = 'Failed to load directory: ' + e.message + ' — the JSON files must be served over http(s) (fetch does not work from file://).';
-    meta.textContent = '';
+    body.querySelector('td').textContent = 'Failed to load directory: ' + e.message + ' — the JSON files must be served over http(s) (fetch does not work from file://).';
+    $('directory-meta').textContent = '';
   }
 }
 loadDirectory();
