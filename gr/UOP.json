@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "Θεατρικών Σπουδών",
+    "name_en": "Theatre Studies",
+    "rss_url": "https://ts.uop.gr/rss.xml",
+    "type": "department"
+  },
+  {
+    "name": "Ιστορίας, Αρχαιολογίας και Διαχείρισης Πολιτισμικών Αγαθών",
+    "name_en": "History, Archaeology and Cultural Heritage Management",
+    "rss_url": "https://ham.uop.gr/rss.xml",
+    "type": "department"
+  },
+  {
+    "name": "Κοινωνικής και Εκπαιδευτικής Πολιτικής",
+    "name_en": "Social and Educational Policy",
+    "rss_url": "https://dsep.uop.gr/rss.xml",
+    "type": "department"
+  }
+]

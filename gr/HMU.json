@@ -28,5 +28,11 @@
     "name_en": "Accounting and Finance",
     "rss_url": "https://accfin.hmu.gr/feed/",
     "type": "department"
+  },
+  {
+    "name": "Κοινωνικής Εργασίας",
+    "name_en": "Social Work",
+    "rss_url": "https://sw.hmu.gr/feed/",
+    "type": "department"
   }
 ]

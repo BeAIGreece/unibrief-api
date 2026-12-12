@@ -16,5 +16,11 @@
     "name_en": "Shipping and Business Services",
     "rss_url": "https://www.stt.aegean.gr/feed/",
     "type": "department"
+  },
+  {
+    "name": "Μεσογειακών Σπουδών",
+    "name_en": "Mediterranean Studies",
+    "rss_url": "https://dms.aegean.gr/feed/",
+    "type": "department"
   }
 ]

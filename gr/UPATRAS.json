@@ -46,5 +46,23 @@
     "name_en": "Economics",
     "rss_url": "https://www.econ.upatras.gr/feed/",
     "type": "department"
+  },
+  {
+    "name": "Επιστημών της Εκπαίδευσης και Κοινωνικής Εργασίας",
+    "name_en": "Education and Social Work",
+    "rss_url": "https://www.edu-sw.upatras.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Θεατρικών Σπουδών",
+    "name_en": "Theatre Studies",
+    "rss_url": "https://theaterst.upatras.gr/?feed=rss2",
+    "type": "department"
+  },
+  {
+    "name": "Ιστορίας και Αρχαιολογίας",
+    "name_en": "History and Archaeology",
+    "rss_url": "https://ha.upatras.gr/feed/",
+    "type": "department"
   }
 ]

@@ -94,5 +94,11 @@
     "name_en": "Medicine",
     "rss_url": "https://med.uth.gr/feed/",
     "type": "department"
+  },
+  {
+    "name": "Ιστορίας, Αρχαιολογίας και Κοινωνικής Ανθρωπολογίας",
+    "name_en": "History, Archaeology and Social Anthropology",
+    "rss_url": "https://ha.uth.gr/rss/",
+    "type": "department"
   }
 ]

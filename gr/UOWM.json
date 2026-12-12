@@ -82,5 +82,11 @@
     "name_en": "Agriculture",
     "rss_url": "https://agro.uowm.gr/el/feed/",
     "type": "department"
+  },
+  {
+    "name": "Προσχολικής Εκπαίδευσης",
+    "name_en": "Early Childhood Education",
+    "rss_url": "https://nured.uowm.gr/feed/",
+    "type": "department"
   }
 ]
