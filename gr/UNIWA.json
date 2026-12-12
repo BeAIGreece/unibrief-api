@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "Αγωγής και Φροντίδας Πρώιμης Παιδικής Ηλικίας",
+    "name_en": "Early Childhood Education and Care",
+    "rss_url": "https://ecec.uniwa.gr/feed",
+    "type": "department"
+  },
+  {
+    "name": "Αρχειονομίας και Βιβλιοθηκονομίας",
+    "name_en": "Archival and Library Science",
+    "rss_url": "https://alis.uniwa.gr/feed",
+    "type": "department"
+  },
+  {
+    "name": "Κοινωνικής Εργασίας",
+    "name_en": "Social Work",
+    "rss_url": "https://sw.uniwa.gr/feed",
+    "type": "department"
+  }
+]

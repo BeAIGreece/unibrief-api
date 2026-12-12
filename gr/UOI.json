@@ -40,5 +40,11 @@
     "name_en": "History and Archaeology",
     "rss_url": "https://hist-arch.uoi.gr/news-categories/announcements/feed/",
     "type": "department"
+  },
+  {
+    "name": "Αγωγής και Φροντίδας Πρώιμης Παιδικής Ηλικίας",
+    "name_en": "Early Childhood Education and Care",
+    "rss_url": "https://eylc.uoi.gr/feed/",
+    "type": "department"
   }
 ]

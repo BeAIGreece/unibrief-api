@@ -122,7 +122,13 @@
   {
     "name": "Κοινωνικής Εργασίας",
     "name_en": "Social Work",
-    "rss_url": "https://sw.archive.duth.gr/anakoinoseis/feed/",
+    "rss_url": "https://sw.duth.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Επιστήμης Φυσικής Αγωγής και Αθλητισμού",
+    "name_en": "Physical Education and Sport Science",
+    "rss_url": "https://phyed.duth.gr/?feed=rss2",
     "type": "department"
   },
   {

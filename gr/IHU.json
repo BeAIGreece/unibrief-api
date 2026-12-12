@@ -4,5 +4,23 @@
     "name_en": "International Hellenic University",
     "rss_url": "https://www.ihu.gr/feed",
     "type": "main"
+  },
+  {
+    "name": "Προσχολικής Αγωγής",
+    "name_en": "Early Childhood Education",
+    "rss_url": "https://ecec.ihu.gr/feed/",
+    "type": "department"
+  },
+  {
+    "name": "Βιβλιοθηκονομίας και Αρχειονομίας",
+    "name_en": "Library and Archival Science",
+    "rss_url": "https://www.lisa.ihu.gr/feed",
+    "type": "department"
+  },
+  {
+    "name": "Δημιουργικού Σχεδιασμού και Ένδυσης",
+    "name_en": "Fashion Design",
+    "rss_url": "https://cdc.ihu.gr/feed/",
+    "type": "department"
   }
 ]
